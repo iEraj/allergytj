@@ -103,4 +103,4 @@ Copy `index.html` to any static file server. Requirements:
 
 ## License
 
-© 2026 All rights reserved. Built by Eraj Ismatulloev.
+© 2026 Eraj Ismatulloev. All rights reserved.
