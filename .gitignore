@@ -14,6 +14,9 @@ venv/
 *.key
 *.pem
 
+# Local docs
+docs/
+
 # Vercel
 .vercel/
 
