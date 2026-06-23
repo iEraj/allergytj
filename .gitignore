@@ -34,3 +34,15 @@ node_modules/
 
 # OS
 desktop.ini
+
+
+# Binary document artifacts
+*.docx
+
+
+# Local docs
+docs/
+
+# Testing assets (dev tool stays accessible)
+testing/*
+!testing/build_map_paths.py
