@@ -1,4 +1,3 @@
-# Python
 __pycache__/
 *.pyc
 *.pyo
@@ -7,20 +6,12 @@ dist/
 build/
 venv/
 .venv/
-
-# Environment / secrets
 .env
 .env.*
 *.key
 *.pem
-
-# Local docs
-docs/
-
-# Vercel
 .vercel/
-
-# IDE / editor
+node_modules/
 .vscode/
 .idea/
 *.swp
@@ -28,21 +19,9 @@ docs/
 *~
 .DS_Store
 Thumbs.db
-
-# Node (shouldn't exist, but safety net)
-node_modules/
-
-# OS
 desktop.ini
-
-
-# Binary document artifacts
+*.log
 *.docx
-
-
-# Local docs
 docs/
-
-# Testing assets (dev tool stays accessible)
 testing/*
 !testing/build_map_paths.py
