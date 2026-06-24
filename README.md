@@ -88,7 +88,6 @@ AllergyTJ/
 ├── requirements.txt    # Python dependencies (flask)
 ├── testing/
 │   └── build_map_paths.py  # Dev tool: GADM polygon simplification + city containment
-├── dist/               # Build output (gitignored) — Vercel serves from here
 ├── .gitignore
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
