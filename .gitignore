@@ -25,3 +25,5 @@ desktop.ini
 docs/
 testing/*
 !testing/build_map_paths.py
+screenshots/
+package-lock.json
