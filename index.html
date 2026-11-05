@@ -547,6 +547,16 @@
     margin-bottom: var(--space-xs);
   }
   .dash-location-label .icon { font-size: 18px; }
+  .dash-location-label { flex-wrap: wrap; }
+  .dash-date {
+    color: var(--on-surface-variant);
+    font-weight: var(--font-weight-regular);
+  }
+  .dash-date:not(:empty)::before {
+    content: "\00B7";
+    margin: 0 var(--space-xs);
+    opacity: 0.6;
+  }
   .dash-city-name {
     font-size: var(--font-size-headline-xl);
     line-height: var(--line-height-headline-xl);
@@ -2195,6 +2205,7 @@
       <div class="dash-location-label">
         <span class="icon filled">location_on</span>
         <span data-i18n="dash.currentLocation">Current Location</span>
+        <span class="dash-date" id="dash-date"></span>
       </div>
       <h1 class="dash-city-name" id="dash-city-name">Dushanbe | Pollen & Air Quality</h1>
       <p class="dash-recommendation" id="dash-recommendation"></p>

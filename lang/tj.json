@@ -242,5 +242,5 @@
   "notif.alert.aqiVeryUnhealthyTitle": "Сифати ҳавои хеле носолим",
   "notif.alert.aqiVeryUnhealthyBody": "AQI аз 200 баланд аст. Ба кӯча набароед ва то ҷои имкон дар хона бимонед.",
   "notif.alert.aqiHazardousTitle": "Сифати ҳавои хатарнок",
-  "notif.alert.aqiHazardousBody": "AQI аз 300 баланд аст. Ҳолати фавқулодда. Дар хона бимонед ва ҳамаи тирезаҳоро пӯшед."
+  "notif.alert.aqiHazardousBody": "AQI аз 300 баланд аст. Ҳолати фавқулодда. Дар хона бимонед ва ҳамаи тирезаҳоро пӯшед.","date.weekday.0":"Якшанбе","date.weekday.1":"Душанбе","date.weekday.2":"Сешанбе","date.weekday.3":"Чоршанбе","date.weekday.4":"Панҷшанбе","date.weekday.5":"Ҷумъа","date.weekday.6":"Шанбе","date.month.0":"январи","date.month.1":"феврали","date.month.2":"марти","date.month.3":"апрели","date.month.4":"майи","date.month.5":"июни","date.month.6":"июли","date.month.7":"августи","date.month.8":"сентябри","date.month.9":"октябри","date.month.10":"ноябри","date.month.11":"декабри","date.format":"{weekday}, {day} {month} {year}"
 }

@@ -1,4 +1,4 @@
-var CACHE_VERSION = 'allergytj-v19';
+var CACHE_VERSION = 'allergytj-v20';
 
 var PRECACHE_URLS = [
   '/',

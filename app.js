@@ -1166,7 +1166,23 @@ function renderTierNotice(tier) {
 var _dashWxTimestamp = null;
 var _dashUpdatedInterval = null;
 
+// ── Dashboard full date ("Thursday, 5 November 2026") ──
+function formatFullDate(d) {
+  return t("date.format", {
+    weekday: t("date.weekday." + d.getDay()),
+    day: d.getDate(),
+    month: t("date.month." + d.getMonth()),
+    year: d.getFullYear()
+  });
+}
+
+function updateDashDate() {
+  var el = document.getElementById("dash-date");
+  if (el) el.textContent = formatFullDate(new Date());
+}
+
 function updateDashTimestamp() {
+  updateDashDate();
   var el = document.getElementById("dash-updated");
   if (!el || !_dashWxTimestamp) { if (el) el.style.display = "none"; return; }
   var mins = Math.floor((Date.now() - _dashWxTimestamp) / 60000);
@@ -1956,6 +1972,7 @@ async function setLanguage(lang) {
   document.querySelectorAll("[data-i18n]").forEach(function(el) {
     el.textContent = t(el.getAttribute("data-i18n"));
   });
+  updateDashDate();
 
   updateMetaTags(lang);
   updateNavHrefs();
@@ -3318,6 +3335,7 @@ async function sharePollen() {
   document.querySelectorAll("[data-i18n]").forEach(function(el) {
     el.textContent = t(el.getAttribute("data-i18n"));
   });
+  updateDashDate();
   updateMetaTags(LANG);
 
   // Update city dropdown text and sort alphabetically for current language
