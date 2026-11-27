@@ -73,6 +73,17 @@ var _pathLang = (function() {
   return m ? m[1] : null;
 })();
 var LANG = _pathLang || localStorage.getItem("allergytj-lang") || "tj";
+if (["en", "ru", "tj"].indexOf(LANG) < 0) LANG = "tj";
+
+// Each language is its own pre-rendered page (static text, FAQ, city content, meta).
+// If a saved preference differs from this unprefixed Tajik URL, load the matching page
+// instead of translating only part of this one. Crawlers have no saved preference,
+// so they always get the page they asked for.
+var _langRedirect = false;
+if (!_pathLang && LANG !== "tj" && !/^\/tj(\/|$)/.test(location.pathname) && location.protocol !== "file:") {
+  _langRedirect = true;
+  location.replace("/" + LANG + (location.pathname === "/" ? "/" : location.pathname) + location.search + location.hash);
+}
 
 // ── City dropdown helpers ──
 function getSelectedCityIndex() {
@@ -286,22 +297,37 @@ function renderDashboard(overallRisk, treeRisk, grassRisk, weedRisk, wxData, cit
   }
   document.getElementById("dash-gauge-glow").style.background = info.bg;
 
-  // Dashboard Weather Hero
-  if (wxData) {
-    document.getElementById("dash-wx-icon").innerHTML = wxIcon(wxData.wxCode || 0);
-    document.getElementById("dash-wx-temp").innerHTML = Math.round(wxData.temp) + '°<span class="unit">C</span>';
-    document.getElementById("dash-wx-now").textContent = wxDescription(wxData.wxCode || 0);
-    var humDesc = wxData.humidity < 35 ? t("wx.dry") : wxData.humidity > 70 ? t("wx.humid") : t("wx.comfortable");
+  // Dashboard Weather Hero (live data, else the build-time snapshot for this city)
+  var wxEl = document.getElementById("dash-wx");
+  var heroFromSnapshot = false;
+  var hw = wxData;
+  if (!hw && hasBakedSnapshot(wxEl)) {
+    hw = snapshotWxData(wxEl);
+    heroFromSnapshot = !!hw;
+  }
+  if (hw) {
+    document.getElementById("dash-wx-icon").innerHTML = wxIcon(hw.wxCode || 0);
+    document.getElementById("dash-wx-temp").innerHTML = Math.round(hw.temp) + '°<span class="unit">C</span>';
+    document.getElementById("dash-wx-now").textContent = wxDescription(hw.wxCode || 0);
+    var humDesc = hw.humidity < 35 ? t("wx.dry") : hw.humidity > 70 ? t("wx.humid") : t("wx.comfortable");
     document.getElementById("dash-wx-desc").textContent = humDesc;
-    var uvVal = wxData.uv != null ? wxData.uv.toFixed(1) : "—";
-    var uvC = uvColor(wxData.uv);
-    var precipVal = wxData.precip != null ? wxData.precip.toFixed(1) : "0.0";
+    var uvVal = hw.uv != null ? hw.uv.toFixed(1) : "—";
+    var uvC = uvColor(hw.uv);
+    var precipVal = hw.precip != null ? hw.precip.toFixed(1) : "0.0";
     document.getElementById("dash-wx-stats").innerHTML =
-      '<div class="dash-wx-stat"><div class="dash-wx-stat-icon">' + mIcon('humidity_percentage') + '</div><div class="dash-wx-stat-val">' + Math.round(wxData.humidity) + '%</div><div class="dash-wx-stat-label">' + t("wx.label.humidity") + '</div></div>' +
-      '<div class="dash-wx-stat"><div class="dash-wx-stat-icon">' + mIcon('air') + '</div><div class="dash-wx-stat-val">' + Math.round(wxData.wind) + ' km/h</div><div class="dash-wx-stat-label">' + t("wx.label.wind") + '</div></div>' +
+      '<div class="dash-wx-stat"><div class="dash-wx-stat-icon">' + mIcon('humidity_percentage') + '</div><div class="dash-wx-stat-val">' + Math.round(hw.humidity) + '%</div><div class="dash-wx-stat-label">' + t("wx.label.humidity") + '</div></div>' +
+      '<div class="dash-wx-stat"><div class="dash-wx-stat-icon">' + mIcon('air') + '</div><div class="dash-wx-stat-val">' + Math.round(hw.wind) + ' km/h</div><div class="dash-wx-stat-label">' + t("wx.label.wind") + '</div></div>' +
       '<div class="dash-wx-stat"><div class="dash-wx-stat-icon">' + mIcon('wb_sunny') + '</div><div class="dash-wx-stat-val" style="color:' + uvC + '">' + uvVal + '</div><div class="dash-wx-stat-label">' + t("wx.label.uv") + '</div></div>' +
       '<div class="dash-wx-stat"><div class="dash-wx-stat-icon">' + mIcon('rainy') + '</div><div class="dash-wx-stat-val">' + precipVal + ' mm</div><div class="dash-wx-stat-label">' + t("wx.label.rainToday") + '</div></div>';
+    if (!heroFromSnapshot) delete wxEl.dataset.bakedCity;
   } else {
+    // No live data and no snapshot for this city: never show another city's numbers
+    if (wxEl.dataset.bakedCity != null) {
+      document.getElementById("dash-wx-temp").textContent = "—°";
+      document.getElementById("dash-wx-now").textContent = "—";
+      document.getElementById("dash-wx-desc").textContent = "";
+      delete wxEl.dataset.bakedCity;
+    }
     document.getElementById("dash-wx-stats").innerHTML = '';
   }
 
@@ -1156,9 +1182,16 @@ function renderTierNotice(tier) {
     el.textContent = t("tier.2");
   } else if (tier === 3) {
     el.style.display = "";
-    el.style.color = "#e53935";
     el.style.fontWeight = "600";
-    el.textContent = t("tier.3");
+    var wxEl = document.getElementById("dash-wx");
+    if (hasBakedSnapshot(wxEl) && snapshotWxData(wxEl)) {
+      // Weather shown is the dated build-time snapshot: say so instead of "unavailable"
+      el.style.color = "#f9a825";
+      el.textContent = t("tier.3snapshot", { time: wxEl.dataset.snapshotTime || "" });
+    } else {
+      el.style.color = "#e53935";
+      el.textContent = t("tier.3");
+    }
   }
 }
 
@@ -1207,6 +1240,7 @@ async function fetchData() {
   var fcTitle = document.getElementById("forecast-title");
 
   var cityIndex = getSelectedCityIndex();
+  syncCitySections(cityIndex);
   var cityElev = CITIES[cityIndex] ? CITIES[cityIndex].elev : BASELINE_ELEV;
   var reg = REGIONS[CITIES[cityIndex] ? CITIES[cityIndex].region : "drs"] || REGIONS.drs;
   localStorage.setItem("allergytj-city", sel.value);
@@ -1271,6 +1305,9 @@ async function fetchData() {
 
   // Abort if a newer fetchData() call has started
   if (myId !== _fetchId) return;
+
+  // Live air quality failed: fall back to the dated build-time snapshot for this city
+  if (!aq || !aq.current || aq.current.us_aqi == null) aq = snapshotAq() || aq;
 
   // Render based on tier
   try {
@@ -1373,8 +1410,9 @@ async function fetchData() {
       renderAqi(aq);
       renderAqiForecast(aq, daily);
       renderAqiSafetyBanner(aq);
+      if (!aq._snapshotTime) syncLiveCityReading(cityIndex, aq.current);
     } else {
-      document.getElementById("aqi-card").innerHTML = '<div style="color:var(--muted)">' + t("aqi.unavailable") + '</div>';
+      showAqiUnavailable();
       renderAqiSafetyBanner(null);
       document.getElementById("forecast-aqi-cards").innerHTML = '';
     }
@@ -1396,7 +1434,7 @@ async function fetchData() {
     document.getElementById("results").style.display = "block";
     document.getElementById("share-btn").disabled = false;
     status.textContent = "";
-    checkAndNotify(_notifRisk, _notifUv, aq);
+    checkAndNotify(_notifRisk, _notifUv, aq && aq._snapshotTime ? null : aq); // never alert on stale data
     _regionWxCache = null;
     if (document.getElementById('tab-regions').classList.contains('active')) renderRegionsTab();
 
@@ -1534,15 +1572,52 @@ function renderWeather(temp, humidity, wind, todayPrecip, code, dailyCode, uv) {
     '</div>';
 }
 
+// build_html.py bakes a dated snapshot into the HTML (data-baked-city="N") so
+// crawlers that can't complete the API calls still see real readings.
+// Keep it only while it belongs to the selected city.
+function hasBakedSnapshot(el) {
+  return !!(el && el.dataset.bakedCity != null &&
+    parseInt(el.dataset.bakedCity, 10) === getSelectedCityIndex());
+}
+
+function readSnapshot(el) {
+  try { return JSON.parse(el.dataset.snapshot); } catch (e) { return null; }
+}
+
+// Snapshot shaped like an Open-Meteo air-quality response, so renderAqi() draws it
+// in the current language. _snapshotTime marks it as not live.
+function snapshotAq() {
+  var card = document.getElementById("aqi-card");
+  if (!hasBakedSnapshot(card)) return null;
+  var cur = readSnapshot(card);
+  if (!cur || !isAqiValue(cur.us_aqi)) return null;
+  return { current: cur, _snapshotTime: card.dataset.snapshotTime || "" };
+}
+
+function snapshotWxData(el) {
+  var c = readSnapshot(el);
+  if (!c || c.temperature_2m == null) return null;
+  return { temp: c.temperature_2m, humidity: c.relative_humidity_2m, wind: c.wind_speed_10m,
+           precip: c.precip_today, wxCode: c.weather_code, uv: c.uv_index };
+}
+
+function showAqiUnavailable() {
+  var card = document.getElementById("aqi-card");
+  if (hasBakedSnapshot(card)) return;
+  delete card.dataset.bakedCity;
+  card.innerHTML = '<div style="color:var(--muted)">' + t("aqi.unavailable") + '</div>';
+}
+
 function renderAqi(aq) {
   var card = document.getElementById("aqi-card");
   var cur = aq.current || {};
   var aqi = cur.us_aqi;
 
   if (aqi == null) {
-    card.innerHTML = '<div style="color:var(--muted)">' + t("aqi.unavailable") + '</div>';
+    showAqiUnavailable();
     return;
   }
+  if (!aq._snapshotTime) delete card.dataset.bakedCity; // live data replaces the build-time snapshot
 
   var info = aqiInfo(aqi);
 
@@ -1601,7 +1676,8 @@ function renderAqi(aq) {
     aqiHealthContextHtml(info.idx) +
     aqiActionCardHtml(aqi) +
     dustNote +
-    '<div class="aqi-disclaimer">' + t("aqi.disclaimer") + '</div>';
+    '<div class="aqi-disclaimer">' + t("aqi.disclaimer") +
+      (aq._snapshotTime ? ' ' + t("aqi.snapshot", { time: aq._snapshotTime }) : '') + '</div>';
 }
 
 function aggregateAqiForecast(aq) {
@@ -1948,19 +2024,155 @@ function updateMetaTags(lang) {
 }
 
 // ── Language switching ──
+// ── Air quality across Tajikistan (dashboard) ──
+// Pre-rendered by build_html.py with a dated snapshot; refreshed here with one
+// multi-location request for all cities (throttled), re-translated in place.
+var _aqCitiesLive = null;
+var _aqCitiesTime = null;
+var _aqCitiesFetchedAt = 0;
+var AQ_CITIES_REFRESH_MS = 10 * 60 * 1000;
+
+// Always Tajikistan time (UTC+5, no DST), matching the build-time snapshot labels,
+// whatever the visitor's own time zone is.
+function formatStamp(d) {
+  function p(n) { return (n < 10 ? "0" : "") + n; }
+  var tj = new Date(d.getTime() + 5 * 3600 * 1000);
+  return p(tj.getUTCDate()) + "." + p(tj.getUTCMonth() + 1) + "." + tj.getUTCFullYear() + " " +
+    p(tj.getUTCHours()) + ":" + p(tj.getUTCMinutes());
+}
+
+function isAqiValue(v) {
+  return typeof v === "number" && isFinite(v) && v >= 0 && v < 1000;
+}
+
+// Keep the selected city consistent everywhere once its live reading arrives:
+// its pill in "Air quality across Tajikistan" and the lead sentence of its About card.
+function syncLiveCityReading(cityIndex, cur) {
+  if (!cur || !isAqiValue(cur.us_aqi)) return;
+  var aqi = Math.round(cur.us_aqi);
+  _aqCitiesLive = _aqCitiesLive || {};
+  _aqCitiesLive[cityIndex] = aqi;
+  renderAqCities();
+
+  var about = document.getElementById("city-about");
+  var lead = about && about.querySelector(".city-about-lead");
+  if (!lead || parseInt(about.dataset.city, 10) !== cityIndex || about.getAttribute("data-static-lang") !== LANG) return;
+  var subs = [["o3", cur.us_aqi_ozone], ["pm25", cur.us_aqi_pm2_5], ["pm10", cur.us_aqi_pm10],
+              ["no2", cur.us_aqi_nitrogen_dioxide], ["so2", cur.us_aqi_sulphur_dioxide], ["co", cur.us_aqi_carbon_monoxide]]
+    .filter(function(s) { return isAqiValue(s[1]); })
+    .sort(function(a, b) { return b[1] - a[1]; });
+  var parts = [t("seo.aqNow", { city: t("city." + cityIndex).split(",")[0].trim(), aqi: aqi, label: aqiInfo(aqi).label })];
+  if (typeof cur.pm2_5 === "number") parts.push("PM2.5: " + Math.round(cur.pm2_5 * 10) / 10 + " µg/m³.");
+  if (typeof cur.pm10 === "number") parts.push("PM10: " + Math.round(cur.pm10 * 10) / 10 + " µg/m³.");
+  if (subs.length) parts.push(t("aqi.dominant") + ": " + t("aqi.pol." + subs[0][0]) + ".");
+  parts.push("Open-Meteo / EU Copernicus CAMS, " + formatStamp(new Date()) + ".");
+  lead.textContent = parts.join(" ");
+}
+
+function citySlugByIndex(idx) {
+  for (var slug in CITY_SLUGS) { if (CITY_SLUGS[slug] === idx) return slug; }
+  return "";
+}
+
+function renderAqCities() {
+  var sec = document.getElementById("aq-cities");
+  if (!sec) return;
+  var selected = getSelectedCityIndex();
+  var prefix = LANG === "tj" ? "" : "/" + LANG;
+  sec.querySelectorAll(".aq-city").forEach(function(a) {
+    var idx = parseInt(a.dataset.city, 10);
+    var aqi = _aqCitiesLive && _aqCitiesLive[idx] != null ? _aqCitiesLive[idx]
+      : (a.dataset.aqi != null ? parseInt(a.dataset.aqi, 10) : null);
+    var info = aqi != null ? aqiInfo(aqi) : null;
+    a.querySelector(".aq-city-name").textContent = t("city." + idx).split(",")[0].trim();
+    a.querySelector(".aq-city-status").textContent = info ? info.label : "";
+    var pill = a.querySelector(".aq-pill");
+    pill.textContent = aqi != null ? aqi : "—";
+    pill.className = "aq-pill " + (info ? "aq-l" + info.idx : "aq-lx");
+    a.setAttribute("href", prefix + "/city/" + citySlugByIndex(idx));
+    if (idx === selected) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  });
+  var meta = document.getElementById("aq-cities-meta");
+  if (meta) {
+    var time = _aqCitiesTime || meta.dataset.time;
+    meta.textContent = "US AQI · Open-Meteo / EU Copernicus CAMS" + (time ? " · " + t("aqCities.updated", { time: time }) : "");
+  }
+}
+
+async function fetchAllCitiesAqi() {
+  if (!document.getElementById("aq-cities")) return;
+  if (Date.now() - _aqCitiesFetchedAt < AQ_CITIES_REFRESH_MS) return;
+  _aqCitiesFetchedAt = Date.now();
+  var opts = document.getElementById("city-select").options;
+  var idxs = [], lats = [], lngs = [];
+  for (var i = 0; i < opts.length; i++) {
+    var ll = opts[i].value.split(",");
+    idxs.push(parseInt(opts[i].dataset.idx, 10));
+    lats.push(ll[0]);
+    lngs.push(ll[1]);
+  }
+  try {
+    var url = "https://air-quality-api.open-meteo.com/v1/air-quality?" + new URLSearchParams({
+      latitude: lats.join(","), longitude: lngs.join(","), current: "us_aqi", timezone: "auto",
+    });
+    var res = await fetchWithTimeout(url, 8000);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    var data = await res.json();
+    if (!Array.isArray(data)) data = [data];
+    var live = {};
+    data.forEach(function(loc, k) {
+      if (loc && loc.current && isAqiValue(loc.current.us_aqi)) live[idxs[k]] = Math.round(loc.current.us_aqi);
+    });
+    if (Object.keys(live).length) {
+      _aqCitiesLive = live;
+      _aqCitiesTime = formatStamp(new Date());
+      renderAqCities();
+    }
+  } catch (e) {
+    console.warn("All-cities air quality fetch failed:", e.message);
+    _aqCitiesFetchedAt = 0; // retry on the next refresh cycle; the snapshot stays meanwhile
+  }
+}
+
+// City-specific pre-rendered content follows the selected city
+function syncCitySections(cityIndex) {
+  var about = document.getElementById("city-about");
+  if (about) about.hidden = parseInt(about.dataset.city, 10) !== cityIndex;
+  renderAqCities();
+}
+
+// URL of the current page (city page or tab) in another language
+function pathForLanguage(lang) {
+  if (location.pathname.indexOf('/city/') >= 0) {
+    var parts = location.pathname.split('/');
+    var slug = parts[parts.indexOf('city') + 1];
+    return (lang === 'tj' ? '' : '/' + lang) + '/city/' + slug;
+  }
+  return buildTabPath(lang, getTabFromPath());
+}
+
+// Language pill: load the real page for that language so every piece of static
+// content matches. Offline, fall back to translating this page in place.
+function switchLanguage(lang) {
+  if (lang === LANG) return;
+  if (navigator.onLine === false) { setLanguage(lang); return; }
+  localStorage.setItem("allergytj-lang", lang);
+  location.assign(pathForLanguage(lang));
+}
+
+// Pre-rendered sections are written in one language (data-static-lang). After an
+// in-place switch they no longer match, so they step aside rather than mix languages.
+function applyStaticLang() {
+  document.querySelectorAll("[data-static-lang]").forEach(function(el) {
+    el.classList.toggle("lang-mismatch", el.getAttribute("data-static-lang") !== LANG);
+  });
+}
+
 async function setLanguage(lang) {
   LANG = lang;
   localStorage.setItem("allergytj-lang", lang);
-  var currentTab = getTabFromPath();
-  if (location.pathname.indexOf('/city/') >= 0) {
-    var parts = location.pathname.split('/');
-    var ci = parts.indexOf('city');
-    var slug = parts[ci + 1];
-    var prefix = lang === 'tj' ? '' : '/' + lang;
-    history.replaceState(null, '', prefix + '/city/' + slug);
-  } else {
-    history.replaceState(null, '', buildTabPath(lang, currentTab));
-  }
+  history.replaceState(null, '', pathForLanguage(lang));
   await loadTranslations(lang);
   await loadTranslations("en");
   document.documentElement.lang = lang === "tj" ? "tg" : lang;
@@ -1973,6 +2185,8 @@ async function setLanguage(lang) {
     el.textContent = t(el.getAttribute("data-i18n"));
   });
   updateDashDate();
+  applyStaticLang();
+  renderAqCities();
 
   updateMetaTags(lang);
   updateNavHrefs();
@@ -2396,7 +2610,7 @@ function initStaticListeners() {
     e.preventDefault(); switchTab("dashboard");
   });
   document.querySelectorAll("#lang-pill .lang-btn").forEach(function(btn) {
-    btn.addEventListener("click", function() { setLanguage(this.getAttribute("data-lang")); });
+    btn.addEventListener("click", function() { switchLanguage(this.getAttribute("data-lang")); });
   });
   document.getElementById("theme-toggle").addEventListener("click", toggleTheme);
   document.getElementById("notif-settings-btn").addEventListener("click", openNotificationSettings);
@@ -3311,9 +3525,7 @@ async function sharePollen() {
 
 // ── Init ──
 (async function() {
-  var _seo = document.getElementById('seo-content');
-  if (_seo) _seo.remove();
-
+  if (_langRedirect) return; // the matching language page is loading
   await loadTranslations(LANG);
   if (LANG !== "en") await loadTranslations("en");
 
@@ -3371,19 +3583,23 @@ async function sharePollen() {
   // Pre-render Regions tab so crawlers see map + city list content (skip weather fetch — fetchData handles it)
   renderRegionsTab(true);
 
+  applyStaticLang();
+
   // Auto-fetch pollen data for selected city
   fetchData();
+  fetchAllCitiesAqi();
 
   // Auto-refresh: re-fetch every 15 minutes so data stays current
   var AUTO_REFRESH_MS = 15 * 60 * 1000;
   var STALE_TAB_MS = 5 * 60 * 1000;
-  setInterval(function() { fetchData(); }, AUTO_REFRESH_MS);
+  setInterval(function() { fetchData(); fetchAllCitiesAqi(); }, AUTO_REFRESH_MS);
 
   // Re-fetch when user returns to a tab that's been hidden for >5 min
   document.addEventListener("visibilitychange", function() {
     if (document.visibilityState === "visible" && _dashWxTimestamp &&
         Date.now() - _dashWxTimestamp > STALE_TAB_MS) {
       fetchData();
+      fetchAllCitiesAqi();
     }
   });
 })();

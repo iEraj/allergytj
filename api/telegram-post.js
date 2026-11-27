@@ -1,8 +1,15 @@
+import { isAuthorizedCron } from './_cron-auth.js';
+
 export default async function handler(req, res) {
+  // Only the daily Vercel Cron may post: an open endpoint would let anyone spam the channel
+  if (!isAuthorizedCron(req)) {
+    res.status(401).json({ error: 'Unauthorized' });
+    return;
+  }
   var TOKEN = process.env.TELEGRAM_BOT_TOKEN;
   var CHAT_ID = process.env.TELEGRAM_CHAT_ID;
   if (!TOKEN || !CHAT_ID) {
-    res.status(500).json({ error: 'Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID' });
+    res.status(500).json({ error: 'Not configured' });
     return;
   }
 
@@ -199,12 +206,15 @@ export default async function handler(req, res) {
     var tgData = await tgRes.json();
 
     if (!tgData.ok) {
-      res.status(500).json({ error: 'Telegram API error', details: tgData });
+      console.error('Telegram API error:', tgData.error_code, tgData.description);
+      res.status(502).json({ error: 'Telegram API error' });
       return;
     }
 
     res.status(200).json({ ok: true, risk: overall.toFixed(1), aqi: aqi });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    // Never return err.message: a fetch error can include the request URL, which embeds the bot token
+    console.error('telegram-post failed:', err && err.name);
+    res.status(500).json({ error: 'Internal error' });
   }
 }

@@ -118,6 +118,9 @@
   "aqi.4.label": "Very Unhealthy", "aqi.4.desc": "Health alert. Avoid outdoor activity.",
   "aqi.satelliteNote": "Street-level air quality near roads and construction may be worse than this satellite estimate",
   "aqi.disclaimer": "Satellite-based estimate via EU Copernicus CAMS. Actual levels in cities may be higher due to local traffic and active construction works.",
+  "aqi.snapshot": "Snapshot from {time} (Tajikistan time).",
+  "seo.aqNow": "Air quality in {city} now: US AQI {aqi} ({label}).",
+  "seo.aqTableTitle": "Air quality now in Tajikistan's cities",
   "aqi.who.above24h": "{x}× above WHO 24-hour guideline (15 µg/m³ PM2.5)",
   "aqi.who.aboveAnnual": "PM2.5 above WHO annual target (5 µg/m³) - typical for this region",
   "aqi.who.withinGuideline": "Within WHO air quality guideline",
@@ -167,6 +170,7 @@
 
   "tier.2": "\u26A0 Using backup weather source (wttr.in). Forecast limited to 2 days.",
   "tier.3": "\u26A0 Weather data unavailable. Showing seasonal pollen estimates only.",
+  "tier.3snapshot": "⚠ Live weather unavailable. Showing readings from {time} (Tajikistan time); pollen uses seasonal estimates.",
 
   "hourly.morning": "Morning",
   "hourly.afternoon": "Afternoon",
@@ -420,5 +424,20 @@
   "date.month.9": "October",
   "date.month.10": "November",
   "date.month.11": "December",
-  "date.format": "{weekday}, {day} {month} {year}"
+  "date.format": "{weekday}, {day} {month} {year}",
+  "aqCities.title": "Air quality across Tajikistan",
+  "aqCities.updated": "Updated {time}",
+  "aqCities.hint": "US AQI by city. Tap a city for its full forecast.",
+  "cityAbout.elev": "Elevation",
+  "cityAbout.region": "Region",
+  "cityAbout.bloom": "Bloom timing",
+  "cityAbout.later": "{n} days later than Dushanbe",
+  "cityAbout.earlier": "{n} days earlier than Dushanbe",
+  "cityAbout.baseline": "Baseline for all cities",
+  "cityAbout.pollenYear": "Pollen year in {city}",
+  "cityAbout.nearby": "Other cities in {region}",
+  "cityAbout.tree": "Trees",
+  "cityAbout.grass": "Grasses",
+  "cityAbout.weed": "Weeds",
+  "faq.title": "Questions and answers"
 }

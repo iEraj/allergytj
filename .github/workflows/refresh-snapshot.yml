@@ -1,0 +1,43 @@
+# Rebuilds the site every 3 hours so the air quality and weather snapshot
+# that build_html.py writes into the static HTML stays current.
+#
+# Requires a repository secret VERCEL_DEPLOY_HOOK (Vercel > Project Settings >
+# Git > Deploy Hooks). Without it the job exits without doing anything.
+# Backstop: api/rebuild.js runs daily via Vercel Cron, because GitHub pauses
+# scheduled workflows after 60 days without repository activity.
+#
+# Security: no checkout, no third-party actions, no token permissions. Only the
+# schedule and manual runs on the default branch can trigger it (never pull
+# requests from forks), and the hook URL is only read from the encrypted secret.
+name: Refresh data snapshot
+
+on:
+  schedule:
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: refresh-snapshot
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger Vercel rebuild
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "VERCEL_DEPLOY_HOOK secret not set; skipping."
+            exit 0
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$HOOK" --max-time 30 || echo 000)
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            echo "Rebuild trigger failed (HTTP $code)."
+            exit 1
+          fi
+          echo "Rebuild triggered."

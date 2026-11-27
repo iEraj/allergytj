@@ -26,7 +26,8 @@ export default function handler(req, res) {
     }
   };
 
-  var d = og[lang] || og.tj;
+  // Whitelist lookup only (no prototype keys like __proto__, no arrays)
+  var d = Object.prototype.hasOwnProperty.call(og, lang) ? og[lang] : og.tj;
   var html = '<!DOCTYPE html>\n<html lang="' + d.locale + '">\n<head>\n' +
     '<meta charset="UTF-8">\n' +
     '<title>' + d.title + '</title>\n' +

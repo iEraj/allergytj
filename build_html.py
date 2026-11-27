@@ -161,9 +161,9 @@ FAQ_DATA = [
             "tj": "AQI-ро дар Тоҷикистон дар куҷо санҷидан мумкин аст?",
         },
         "a": {
-            "en": "AllergyTJ provides real-time US AQI data for 30 cities across Tajikistan, including Dushanbe, Khujand, Bokhtar, Kulob, and Khorog. Since Tajikistan has no public ground-based air quality monitoring stations, the data relies on satellite-based atmospheric modeling from the Copernicus Atmosphere Monitoring Service (CAMS). The app shows composite AQI and a breakdown of all six pollutants.",
-            "ru": "AllergyTJ предоставляет данные US AQI в реальном времени для 30 городов Таджикистана, включая Душанбе, Худжанд, Бохтар, Куляб и Хорог. Поскольку в Таджикистане нет публичных наземных станций мониторинга качества воздуха, данные основаны на спутниковом атмосферном моделировании Copernicus (CAMS). Приложение показывает общий AQI и разбивку по всем шести загрязнителям.",
-            "tj": "AllergyTJ маълумоти US AQI-ро дар вақти воқеӣ барои 30 шаҳри Тоҷикистон, аз ҷумла Душанбе, Хуҷанд, Бохтар, Кӯлоб ва Хоруғ пешниҳод мекунад. Азбаски Тоҷикистон истгоҳҳои мониторинги заминии сифати ҳаво надорад, маълумот ба моделсозии атмосфераи маҳваравии Copernicus (CAMS) такя мекунад. Барнома AQI-и умумӣ ва тақсимоти ҳамаи шаш ифлоскунандаро нишон медиҳад.",
+            "en": "AllergyTJ provides US AQI for 30 cities across Tajikistan, including Dushanbe, Khujand, Bokhtar, Kulob, and Khorog, using the Copernicus Atmosphere Monitoring Service (CAMS) satellite-based model so every city is covered the same way. Ground-station readings for several cities are published at airquality.meteo.tj. The app shows the composite AQI and a breakdown of all six pollutants.",
+            "ru": "AllergyTJ показывает US AQI для 30 городов Таджикистана, включая Душанбе, Худжанд, Бохтар, Куляб и Хорог, на основе спутниковой атмосферной модели Copernicus (CAMS), которая одинаково охватывает все города. Данные наземных станций по ряду городов публикуются на airquality.meteo.tj. Приложение показывает общий AQI и разбивку по всем шести загрязнителям.",
+            "tj": "AllergyTJ US AQI-ро барои 30 шаҳри Тоҷикистон, аз ҷумла Душанбе, Хуҷанд, Бохтар, Кӯлоб ва Хоруғ, дар асоси модели атмосфераи маҳворавии Copernicus (CAMS) нишон медиҳад, ки ҳамаи шаҳрҳоро якхела фаро мегирад. Маълумоти истгоҳҳои заминӣ барои якчанд шаҳр дар airquality.meteo.tj нашр мешавад. Барнома AQI-и умумӣ ва тақсимоти ҳамаи шаш ифлоскунандаро нишон медиҳад.",
         },
     },
     {
@@ -197,9 +197,9 @@ FAQ_DATA = [
             "tj": "AllergyTJ маълумоти сифати ҳаворо чӣ тавр ҳисоб ва намоиш медиҳад?",
         },
         "a": {
-            "en": "AllergyTJ uses AQI data from the Copernicus Atmosphere Monitoring Service (CAMS), a satellite-based atmospheric model with 45 km grid resolution updated every 12 hours — Tajikistan has no public ground-based air quality sensors. The composite US AQI shown is the highest sub-index across six pollutants (PM2.5, PM10, O₃, NO₂, SO₂, CO). PM2.5 is compared against the WHO 2021 24-hour guideline (15 µg/m³) and annual target (5 µg/m³). Most of Central Asia exceeds the annual target year-round due to regional dust and arid climate. Because CAMS models a regional average across 45 km grid cells, street-level air quality near roads and construction can be significantly worse than the satellite estimate.",
-            "ru": "AllergyTJ использует данные AQI из Copernicus (CAMS) — спутниковой модели атмосферы с разрешением 45 км, обновляемой каждые 12 часов. В Таджикистане нет наземных датчиков качества воздуха. Показанный US AQI — наивысший подиндекс среди шести загрязнителей (PM2.5, PM10, O₃, NO₂, SO₂, CO). PM2.5 сравнивается с рекомендациями ВОЗ 2021: суточная норма (15 мкг/м³) и годовая цель (5 мкг/м³). Большая часть Центральной Азии превышает годовую цель круглый год из-за пыли и засушливого климата. CAMS моделирует среднее по ячейке 45 км, поэтому реальное качество воздуха вблизи дорог может быть значительно хуже.",
-            "tj": "AllergyTJ маълумоти AQI-ро аз Copernicus (CAMS) истифода мебарад — модели атмосфераи маҳваравӣ бо ҳалли 45 км, ки ҳар 12 соат навсозӣ мешавад. Тоҷикистон сенсорҳои заминии сифати ҳаво надорад. US AQI-и нишондодашуда болотарин зериндекс аз миёни шаш ифлоскунанда (PM2.5, PM10, O₃, NO₂, SO₂, CO) аст. PM2.5 бо дастури СҶС 2021 муқоиса мешавад: меъёри 24-соата (15 мкг/м³) ва ҳадафи солона (5 мкг/м³). Аксари Осиёи Марказӣ ҳадафи солонаро дар тамоми сол аз сабаби чанг ва иқлими хушк зиёд мекунад. CAMS миёнаро дар ячейкаи 45 км модел мекунад, бинобар ин сифати воқеии ҳаво дар наздикии роҳҳо метавонад хеле бадтар бошад.",
+            "en": "AllergyTJ uses AQI data from the Copernicus Atmosphere Monitoring Service (CAMS), a satellite-based atmospheric model with 45 km grid resolution updated every 12 hours, used here for uniform coverage of all 30 cities. Ground-station readings for several cities are published at airquality.meteo.tj. The composite US AQI shown is the highest sub-index across six pollutants (PM2.5, PM10, O₃, NO₂, SO₂, CO). PM2.5 is compared against the WHO 2021 24-hour guideline (15 µg/m³) and annual target (5 µg/m³). Most of Central Asia exceeds the annual target year-round due to regional dust and arid climate. Because CAMS models a regional average across 45 km grid cells, street-level air quality near roads and construction can be significantly worse than the satellite estimate.",
+            "ru": "AllergyTJ использует данные AQI из Copernicus (CAMS), спутниковой модели атмосферы с разрешением 45 км, обновляемой каждые 12 часов, для единообразного охвата всех 30 городов. Данные наземных станций по ряду городов публикуются на airquality.meteo.tj. Показанный US AQI — наивысший подиндекс среди шести загрязнителей (PM2.5, PM10, O₃, NO₂, SO₂, CO). PM2.5 сравнивается с рекомендациями ВОЗ 2021: суточная норма (15 мкг/м³) и годовая цель (5 мкг/м³). Большая часть Центральной Азии превышает годовую цель круглый год из-за пыли и засушливого климата. CAMS моделирует среднее по ячейке 45 км, поэтому реальное качество воздуха вблизи дорог может быть значительно хуже.",
+            "tj": "AllergyTJ маълумоти AQI-ро аз Copernicus (CAMS), модели атмосфераи маҳворавӣ бо ҳалли 45 км, ки ҳар 12 соат навсозӣ мешавад, барои фарогирии якхелаи ҳамаи 30 шаҳр истифода мебарад. Маълумоти истгоҳҳои заминӣ барои якчанд шаҳр дар airquality.meteo.tj нашр мешавад. US AQI-и нишондодашуда болотарин зериндекс аз миёни шаш ифлоскунанда (PM2.5, PM10, O₃, NO₂, SO₂, CO) аст. PM2.5 бо дастури СҶС 2021 муқоиса мешавад: меъёри 24-соата (15 мкг/м³) ва ҳадафи солона (5 мкг/м³). Аксари Осиёи Марказӣ ҳадафи солонаро дар тамоми сол аз сабаби чанг ва иқлими хушк зиёд мекунад. CAMS миёнаро дар ячейкаи 45 км модел мекунад, бинобар ин сифати воқеии ҳаво дар наздикии роҳҳо метавонад хеле бадтар бошад.",
         },
     },
 ]
@@ -434,30 +434,9 @@ INTENSITY_LABELS = {
     "tj": ["—", "Паст", "Мӯътадил", "Баланд", "Хеле баланд"],
 }
 
-REGION_ORDER = ["sughd", "khatlon", "drs", "gbao", "valleys"]
+# Capital region first, then by population
+REGION_ORDER = ["drs", "sughd", "khatlon", "valleys", "gbao"]
 
-SEO_TITLES = {
-    "faq": {
-        "en": "Frequently Asked Questions",
-        "ru": "Часто задаваемые вопросы",
-        "tj": "Саволҳои маъмул",
-    },
-    "cities": {
-        "en": "Cities Covered in Tajikistan",
-        "ru": "Города Таджикистана",
-        "tj": "Шаҳрҳои Тоҷикистон",
-    },
-    "allergens": {
-        "en": "Seasonal Allergen Guide",
-        "ru": "Сезонный справочник аллергенов",
-        "tj": "Дастури аллергенҳои мавсимӣ",
-    },
-    "elev_label": {
-        "en": "m elevation",
-        "ru": "м высота",
-        "tj": "м баландӣ",
-    },
-}
 
 CAT_LABELS = {
     "tree": {"en": "Tree", "ru": "Дерево", "tj": "Дарахт"},
@@ -535,130 +514,205 @@ def translate_options(html, tr, lang="tj"):
     return html[:select_match.start(2)] + new_inner + html[select_match.end(2):]
 
 
-def build_faq_html(lang):
-    """Build visible FAQ section with <details>/<summary> elements."""
-    lines = []
-    for faq in FAQ_DATA:
-        q = _h(faq["q"][lang])
-        a = _h(faq["a"][lang])
-        lines.append(f"  <details><summary>{q}</summary><p>{a}</p></details>")
-    return "\n".join(lines)
 
 
-def build_city_directory_html(lang, tr):
-    """Build city directory grouped by region."""
-    grouped = {}
-    for city in CITIES_DATA:
-        r = city["region"]
-        if r not in grouped:
-            grouped[r] = []
-        name_full = tr.get(f"city.{city['idx']}", f"City {city['idx']}")
-        name = name_full.split(",")[0].strip()
-        grouped[r].append((name, city["elev"]))
 
-    elev_label = SEO_TITLES["elev_label"][lang]
-    lines = []
+
+
+
+
+
+# ── Designed content sections (slotted into the template) ──
+#
+# index.html has <!-- @name: ... --> placeholders. fill_slot() replaces one with
+# content wrapped in start/end markers, so a city page built from a home page can
+# swap the same slot again.
+
+def fill_slot(html, name, content):
+    start, end = f"<!-- @{name}:start -->", f"<!-- @{name}:end -->"
+    block = f"{start}\n{content}\n{end}"
+    if start in html:
+        return re.sub(re.escape(start) + r".*?" + re.escape(end), lambda m: block, html, count=1, flags=re.DOTALL)
+    return re.sub(r"<!-- @" + re.escape(name) + r":[^>]*-->", lambda m: block, html, count=1)
+
+
+def city_href(lang, idx):
+    prefix = "" if lang == "tj" else f"/{lang}"
+    return f"{prefix}/city/{CITY_SLUGS[idx]}"
+
+
+def build_aq_cities_section(lang, tr, current_idx):
+    """Every city's current US AQI, grouped by region. app.js refreshes the numbers
+    live and re-translates it in place, so it carries data-* hooks, not static-lang."""
+    meta = "US AQI · Open-Meteo / EU Copernicus CAMS"
+    if SNAPSHOT["time"]:
+        meta += " · " + tt(tr, "aqCities.updated", time=snapshot_time_str())
+
+    groups = []
     for region in REGION_ORDER:
-        cities = grouped.get(region, [])
-        if not cities:
-            continue
-        region_name = _h(tr.get(f"region.{region}.full", region))
-        lines.append(f"  <h4>{region_name}</h4>")
-        lines.append("  <ul>")
-        for name, elev in sorted(cities, key=lambda c: c[0]):
-            lines.append(f"    <li>{_h(name)} — {elev} {_h(elev_label)}</li>")
-        lines.append("  </ul>")
-    return "\n".join(lines)
+        cities = [c for c in CITIES_DATA if c["region"] == region]
+        cities.sort(key=lambda c: get_city_name(tr, c["idx"]))
+        rows = []
+        for c in cities:
+            idx = c["idx"]
+            aq = SNAPSHOT["aq"].get(idx)
+            aqi = aq["us_aqi"] if aq else None
+            lvl = f"aq-l{aqi_idx(aqi)}" if aqi is not None else "aq-lx"
+            status = _h(tt(tr, f"aqi.{aqi_idx(aqi)}.label")) if aqi is not None else ""
+            current = ' aria-current="true"' if idx == current_idx else ""
+            data_aqi = f' data-aqi="{aqi}"' if aqi is not None else ""
+            rows.append(
+                f'        <li><a class="aq-city" href="{city_href(lang, idx)}" data-city="{idx}"{data_aqi}{current}>'
+                f'<span class="aq-city-name">{_h(get_city_name(tr, idx))}</span>'
+                f'<span class="aq-city-status">{status}</span>'
+                f'<span class="aq-pill {lvl}">{aqi if aqi is not None else "—"}</span></a></li>'
+            )
+        groups.append(
+            f'    <div class="aq-region">\n'
+            f'      <h3 class="aq-region-name" data-i18n="region.{region}.full">{_h(tt(tr, f"region.{region}.full"))}</h3>\n'
+            f'      <ul class="aq-city-list">\n' + "\n".join(rows) + "\n      </ul>\n    </div>"
+        )
+
+    ranges = ["0-50", "51-100", "101-150", "151-200", "201+"]
+    legend = "".join(
+        f'<span class="aq-l{i}"><i aria-hidden="true"></i><span data-i18n="aqi.{i}.label">{_h(tt(tr, f"aqi.{i}.label"))}</span> {r}</span>'
+        for i, r in enumerate(ranges)
+    )
+    return (
+        '<section class="aq-cities" id="aq-cities" aria-labelledby="aq-cities-title">\n'
+        '  <div class="aq-cities-header">\n'
+        f'    <h2 id="aq-cities-title" data-i18n="aqCities.title">{_h(tt(tr, "aqCities.title"))}</h2>\n'
+        f'    <span class="aq-cities-meta" id="aq-cities-meta" data-time="{_h(snapshot_time_str())}">{_h(meta)}</span>\n'
+        '  </div>\n'
+        f'  <p class="aq-cities-hint" data-i18n="aqCities.hint">{_h(tt(tr, "aqCities.hint"))}</p>\n'
+        '  <div class="aq-cities-grid">\n' + "\n".join(groups) + "\n  </div>\n"
+        f'  <div class="aq-legend">{legend}</div>\n'
+        '</section>'
+    )
 
 
-def build_allergen_guide_html(lang, tr):
-    """Build allergen table with species and monthly intensity."""
-    months = [_h(tr.get(f"month.{i}", "")) for i in range(12)]
+def pollen_year_levels(region):
+    """Region-adjusted monthly intensity (0-4) per category: the strongest species wins."""
+    mults = REGION_MULTIPLIERS[region]
+    out = {}
+    for cat in ("tree", "grass", "weed"):
+        rows = [sp["months"] for sp in SEASONAL_DATA if sp["cat"] == cat]
+        out[cat] = [min(4, round(max(r[m] for r in rows) * mults[cat])) for m in range(12)]
+    return out
+
+
+SEG_CLASSES = ["seg-none", "seg-low", "seg-mod", "seg-high", "seg-vhigh"]
+
+
+def build_city_about_section(city_idx, lang, tr):
+    """About-this-city card for city pages: today's reading, key facts, pollen year, neighbours."""
+    city = CITIES_DATA[city_idx]
+    region, elev = city["region"], city["elev"]
+    name = get_city_name(tr, city_idx)
+    region_name = tr.get(f"region.{region}.full", region)
+
+    shift = compute_bloom_shift(elev)
+    if shift == 0:
+        bloom = tt(tr, "cityAbout.baseline")
+    elif elev > 800:
+        bloom = tt(tr, "cityAbout.later", n=shift)
+    else:
+        bloom = tt(tr, "cityAbout.earlier", n=shift)
+
+    lead = aq_now_sentence(city_idx, lang, tr)
+    lead_html = f'  <p class="city-about-lead">{_h(lead)}</p>\n' if lead else ""
+
+    def fact(label_key, value):
+        return (f'    <div class="city-fact"><div class="city-fact-label">{_h(tt(tr, label_key))}</div>'
+                f'<div class="city-fact-val">{_h(value)}</div></div>')
+
+    facts = "\n".join([fact("cityAbout.elev", f"{elev} m"), fact("cityAbout.region", region_name),
+                       fact("cityAbout.bloom", bloom)])
+
+    # Pollen year heat strip (ARIA table: each cell is announced as "Month: Level")
+    months = [tr.get(f"month.{i}", "") for i in range(12)]
     labels = INTENSITY_LABELS[lang]
+    now_m = (SNAPSHOT["time"] or datetime.datetime.now(datetime.timezone.utc) + TJ_UTC_OFFSET).month - 1
+    head = ['    <div role="row" style="display:contents"><span role="columnheader"></span>']
+    for m, mn in enumerate(months):
+        cls = " now" if m == now_m else ""
+        head.append(f'<span class="pollen-year-month{cls}" role="columnheader">{_h(mn)}</span>')
+    head.append("</div>")
+    rows = ["".join(head)]
+    for cat, levels in pollen_year_levels(region).items():
+        cells = [f'    <div role="row" style="display:contents"><span class="pollen-year-label" role="rowheader">{_h(tt(tr, "cityAbout." + cat))}</span>']
+        for m, lv in enumerate(levels):
+            cls = SEG_CLASSES[lv] + (" now" if m == now_m else "")
+            cells.append(f'<span class="pollen-year-cell {cls}" role="cell" aria-label="{_h(months[m])}: {_h(labels[lv])}" title="{_h(months[m])}: {_h(labels[lv])}"></span>')
+        cells.append("</div>")
+        rows.append("".join(cells))
+    legend = "".join(f'<span><i class="{SEG_CLASSES[i]}" aria-hidden="true"></i>{_h(labels[i])}</span>' for i in range(1, 5))
 
-    lines = []
-    lines.append('  <table class="seo-allergen-table">')
-    lines.append("    <thead><tr>")
-    lines.append(f"      <th></th>")
-    for m in months:
-        lines.append(f"      <th>{m}</th>")
-    lines.append("    </tr></thead>")
-    lines.append("    <tbody>")
-    for sp in SEASONAL_DATA:
-        name = _h(tr.get(sp["key"], sp["key"]))
-        cat = CAT_LABELS[sp["cat"]][lang]
-        lines.append("    <tr>")
-        lines.append(f'      <td><strong>{name}</strong> <small>({_h(cat)})</small></td>')
-        for val in sp["months"]:
-            label = labels[val]
-            cls = ["seo-none", "seo-low", "seo-mod", "seo-high", "seo-vhigh"][val]
-            lines.append(f'      <td class="{cls}" title="{_h(label)}">{_h(label)}</td>')
-        lines.append("    </tr>")
-    lines.append("    </tbody>")
-    lines.append("  </table>")
-    return "\n".join(lines)
+    # Neighbours in the same region, closest elevation first
+    same = sorted((c for c in CITIES_DATA if c["region"] == region and c["idx"] != city_idx),
+                  key=lambda c: abs(c["elev"] - elev))[:6]
+    chips = "".join(f'<a class="city-chip" href="{city_href(lang, c["idx"])}">{_h(get_city_name(tr, c["idx"]))}</a>' for c in same)
+    nearby = ""
+    if chips:
+        nearby = (f'  <h3>{_h(tt(tr, "cityAbout.nearby", region=region_name))}</h3>\n'
+                  f'  <nav class="city-chips" aria-label="{_h(tt(tr, "cityAbout.nearby", region=region_name))}">{chips}</nav>\n')
 
-
-def build_seo_section(lang, tr):
-    """Build the complete pre-rendered SEO content section."""
-    faq_title = _h(SEO_TITLES["faq"][lang])
-    cities_title = _h(SEO_TITLES["cities"][lang])
-    allergens_title = _h(SEO_TITLES["allergens"][lang])
-
-    faq_html = build_faq_html(lang)
-    cities_html = build_city_directory_html(lang, tr)
-    allergen_html = build_allergen_guide_html(lang, tr)
-
-    return f"""
-<!-- Pre-rendered SEO content — removed by app.js on load -->
-<section id="seo-content" class="container">
-<h2 class="section-title">{faq_title}</h2>
-<div class="seo-faq">
-{faq_html}
-</div>
-
-<h2 class="section-title">{cities_title}</h2>
-<div class="seo-cities">
-{cities_html}
-</div>
-
-<h2 class="section-title">{allergens_title}</h2>
-<div class="seo-allergens">
-{allergen_html}
-</div>
-</section>
-"""
+    year_title = _h(tt(tr, "cityAbout.pollenYear", city=name))
+    return (
+        f'<section class="city-about" id="city-about" data-city="{city_idx}" data-static-lang="{lang}" aria-labelledby="city-about-title">\n'
+        f'  <h2 id="city-about-title">{_h(CITY_SEO_HEADING[lang].format(city=name))}</h2>\n'
+        f"{lead_html}"
+        f'  <div class="city-facts">\n{facts}\n  </div>\n'
+        f'  <h3>{year_title}</h3>\n'
+        f'  <div class="pollen-year" role="table" aria-label="{year_title}">\n' + "\n".join(rows) + "\n  </div>\n"
+        f'  <div class="pollen-year-legend">{legend}</div>\n'
+        f"{nearby}"
+        "</section>"
+    )
 
 
-SEO_CSS = """
-/* SEO pre-rendered content (hidden when JS loads) */
-#seo-content { padding: 24px 16px; }
-#seo-content .seo-faq details { margin-bottom: 8px; border: 1px solid var(--border, #e0e0e0); border-radius: 8px; padding: 0; }
-#seo-content .seo-faq summary { padding: 12px 16px; cursor: pointer; font-weight: 600; }
-#seo-content .seo-faq details p { padding: 0 16px 12px; margin: 0; color: var(--on-surface-variant, #666); }
-#seo-content .seo-cities h4 { margin: 16px 0 4px; }
-#seo-content .seo-cities ul { margin: 0 0 8px; padding-left: 20px; }
-#seo-content .seo-cities li { margin: 2px 0; }
-.seo-allergen-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; overflow-x: auto; display: block; }
-.seo-allergen-table th, .seo-allergen-table td { padding: 6px 8px; text-align: center; border: 1px solid var(--border, #e0e0e0); white-space: nowrap; }
-.seo-allergen-table td:first-child { text-align: left; }
-.seo-allergen-table .seo-none { color: #999; }
-.seo-allergen-table .seo-low { background: #e8f5e9; color: #2e7d32; }
-.seo-allergen-table .seo-mod { background: #fff9c4; color: #f57f17; }
-.seo-allergen-table .seo-high { background: #ffe0b2; color: #e65100; }
-.seo-allergen-table .seo-vhigh { background: #ffcdd2; color: #b71c1c; }
-"""
+def build_faq_section(lang):
+    """FAQ for the Insights tab: same questions as the FAQPage JSON-LD, as an accordion."""
+    tr = load_translations(lang)
+    items = "\n".join(
+        f'    <details class="faq-item"><summary><span>{_h(f["q"][lang])}</span><span class="icon">chevron_right</span></summary>'
+        f'<div class="faq-answer">{_h(f["a"][lang])}</div></details>'
+        for f in FAQ_DATA
+    )
+    return (
+        f'<section class="faq" data-static-lang="{lang}" aria-labelledby="faq-title">\n'
+        f'  <h2 class="section-title" id="faq-title">{_h(tt(tr, "faq.title"))}</h2>\n'
+        f'  <div class="faq-list">\n{items}\n  </div>\n'
+        "</section>"
+    )
 
 
-def inject_seo_content(html, lang, tr):
-    """Insert the SEO section before </main>."""
-    seo = build_seo_section(lang, tr)
-    return html.replace("</main>", seo + "\n</main>", 1)
+_ICON_SVG = None
 
 
-def inject_seo_css(html):
-    """Inject SEO section CSS before the closing </style> tag."""
-    return html.replace("</style>", SEO_CSS + "</style>", 1)
+def load_icon_svgs():
+    """Read the ICON_SVG table from app.js (single source of truth for icon paths)."""
+    src = open(os.path.join(SCRIPT_DIR, "app.js"), encoding="utf-8").read()
+    block = src[src.index("var ICON_SVG = {"):]
+    block = block[:block.index("\n};")]
+    return dict(re.findall(r"^\s*(\w+):\s*'([^']*)'", block, flags=re.MULTILINE))
+
+
+def inline_icons(html):
+    """Replace <span class="icon">name</span> placeholders with inline SVG, exactly as
+    the app.js sweep would, so crawlers and no-JS visitors never read icon names as text."""
+    global _ICON_SVG
+    if _ICON_SVG is None:
+        _ICON_SVG = load_icon_svgs()
+
+    def _svg(m):
+        extra, attrs, name = m.group(1) or "", m.group(2) or "", m.group(3).strip()
+        paths = _ICON_SVG.get(name)
+        if paths is None:
+            return m.group(0)
+        return f'<svg class="icon{extra}"{attrs} viewBox="0 0 24 24" aria-hidden="true">{paths}</svg>'
+
+    return re.sub(r'<span class="icon( filled)?"((?: [a-z-]+="[^"]*")*)>([a-z_]+)</span>', _svg, html)
 
 
 def replace_nav_hrefs(html, lang):
@@ -685,6 +739,330 @@ def replace_nav_hrefs(html, lang):
     return html
 
 
+# ── Live data snapshot (baked into HTML so crawlers see real numbers) ──
+#
+# Google renders the page but the browser-side Open-Meteo calls don't complete
+# in its renderer, so without this the indexed page says "air quality data
+# unavailable". At build time we fetch the same keyless APIs the app uses and
+# write the current readings into the initial HTML. app.js replaces them with
+# live data on load, and keeps them if its own fetch fails.
+
+AQ_CURRENT = ("pm2_5,pm10,ozone,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide,us_aqi,"
+              "us_aqi_pm2_5,us_aqi_pm10,us_aqi_ozone,us_aqi_nitrogen_dioxide,"
+              "us_aqi_sulphur_dioxide,us_aqi_carbon_monoxide")
+WX_CURRENT = "temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation,weather_code,uv_index"
+TJ_UTC_OFFSET = datetime.timedelta(hours=5)  # Tajikistan: UTC+5, no DST
+
+SNAPSHOT = {"aq": {}, "wx": {}, "time": None}
+_EN_TR = None
+
+
+def read_city_coords(template_html):
+    """Coordinates the app actually fetches with: the city-select option values."""
+    coords = {}
+    for m in re.finditer(r'<option value="([-\d.]+),([-\d.]+)" data-idx="(\d+)"', template_html):
+        coords[int(m.group(3))] = (m.group(1), m.group(2))
+    return coords
+
+
+def _fetch_json(base, params, timeout=20, attempts=3):
+    """GET JSON with retries (1s, 2s backoff). Raises after the last attempt."""
+    import time
+    import urllib.parse
+    import urllib.request
+    url = base + "?" + urllib.parse.urlencode(params)
+    req = urllib.request.Request(url, headers={"User-Agent": "AllergyTJ-build"})
+    for n in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as res:
+                return json.loads(res.read().decode("utf-8"))
+        except Exception:
+            if n == attempts - 1:
+                raise
+            time.sleep(2 ** n)
+
+
+def _is_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and abs(v) < 1e6
+
+
+def _clean(cur, keys):
+    """Third-party data is untrusted: keep only the fields we render, and only real numbers."""
+    return {k: cur[k] for k in keys if _is_num(cur.get(k))}
+
+
+AQ_KEYS = AQ_CURRENT.split(",")
+WX_KEYS = WX_CURRENT.split(",")
+
+
+def fetch_snapshot(coords):
+    """One multi-location request per API for all cities. Never raises."""
+    if os.environ.get("SKIP_LIVE_DATA"):
+        print("  Live data: skipped (SKIP_LIVE_DATA set)")
+        return
+    idxs = sorted(coords)
+    lats = ",".join(coords[i][0] for i in idxs)
+    lngs = ",".join(coords[i][1] for i in idxs)
+
+    def _locations(data):
+        data = data if isinstance(data, list) else [data]
+        if len(data) != len(idxs):  # a partial answer can't be mapped back to cities safely
+            raise ValueError(f"expected {len(idxs)} locations, got {len(data)}")
+        return zip(idxs, (d if isinstance(d, dict) else {} for d in data))
+
+    try:
+        data = _fetch_json("https://air-quality-api.open-meteo.com/v1/air-quality",
+                           {"latitude": lats, "longitude": lngs, "current": AQ_CURRENT, "timezone": "auto"})
+        for i, loc in _locations(data):
+            cur = _clean(loc.get("current") or {}, AQ_KEYS)
+            if "us_aqi" in cur and 0 <= cur["us_aqi"] <= 999:
+                cur["us_aqi"] = int(round(cur["us_aqi"]))
+                SNAPSHOT["aq"][i] = cur
+    except Exception as e:  # network/API failure must never break the deploy
+        print(f"  Live data: air quality unavailable ({type(e).__name__}); pages keep their placeholders")
+
+    try:
+        data = _fetch_json("https://api.open-meteo.com/v1/forecast",
+                           {"latitude": lats, "longitude": lngs, "current": WX_CURRENT,
+                            "daily": "precipitation_sum", "forecast_days": "1", "timezone": "auto"})
+        for i, loc in _locations(data):
+            cur = _clean(loc.get("current") or {}, WX_KEYS)
+            if "temperature_2m" in cur:
+                cur["weather_code"] = int(cur.get("weather_code", 0))
+                precip = ((loc.get("daily") or {}).get("precipitation_sum") or [None])[0]
+                if _is_num(precip):
+                    cur["precip_today"] = precip
+                SNAPSHOT["wx"][i] = cur
+    except Exception as e:
+        print(f"  Live data: weather unavailable ({type(e).__name__}); pages keep their placeholders")
+
+    if SNAPSHOT["aq"] or SNAPSHOT["wx"]:
+        SNAPSHOT["time"] = datetime.datetime.now(datetime.timezone.utc) + TJ_UTC_OFFSET
+    print(f"  Live data: AQI for {len(SNAPSHOT['aq'])} cities, weather for {len(SNAPSHOT['wx'])} cities")
+
+
+def tt(tr, key, **params):
+    """Python twin of app.js t(): current language, then English, then the key."""
+    global _EN_TR
+    if _EN_TR is None:
+        _EN_TR = load_translations("en")
+    s = tr.get(key) or _EN_TR.get(key) or key
+    for k, v in params.items():
+        s = s.replace("{" + k + "}", str(v))
+    return s
+
+
+def snapshot_time_str():
+    return SNAPSHOT["time"].strftime("%d.%m.%Y %H:%M") if SNAPSHOT["time"] else ""
+
+
+AQI_COLORS = ["#1b5e20", "#8c6d00", "#bf360c", "#b71c1c", "#4a148c"]
+
+
+def aqi_idx(aqi):
+    return 0 if aqi <= 50 else 1 if aqi <= 100 else 2 if aqi <= 150 else 3 if aqi <= 200 else 4
+
+
+def _icon(name):
+    # Static icon spans are swapped for inline SVGs by app.js on load
+    return f'<span class="icon">{name}</span>'
+
+
+def aq_pollutants(cur):
+    """Pollutants sorted by sub-AQI, highest first (same order as renderAqi)."""
+    pols = [
+        ("o3", cur.get("ozone"), cur.get("us_aqi_ozone")),
+        ("pm25", cur.get("pm2_5"), cur.get("us_aqi_pm2_5")),
+        ("pm10", cur.get("pm10"), cur.get("us_aqi_pm10")),
+        ("no2", cur.get("nitrogen_dioxide"), cur.get("us_aqi_nitrogen_dioxide")),
+        ("so2", cur.get("sulphur_dioxide"), cur.get("us_aqi_sulphur_dioxide")),
+        ("co", cur.get("carbon_monoxide"), cur.get("us_aqi_carbon_monoxide")),
+    ]
+    return sorted(pols, key=lambda p: (p[2] is None, -(p[2] or 0)))
+
+
+def snapshot_attrs(city_idx, data):
+    """data-* attributes app.js reads to re-render the snapshot (in any language) if its
+    live fetch fails. The JSON sits in a quoted attribute, so quotes must be escaped."""
+    blob = html_mod.escape(json.dumps(data, separators=(",", ":")), quote=True)
+    return (f'data-baked-city="{city_idx}" data-snapshot="{blob}" '
+            f'data-snapshot-time="{_h(snapshot_time_str())}"')
+
+
+def render_aqi_card_inner(cur, tr):
+    """Static port of renderAqi() in app.js (same markup and classes)."""
+    aqi = cur["us_aqi"]
+    idx = aqi_idx(aqi)
+    color = AQI_COLORS[idx]
+    pols = aq_pollutants(cur)
+    dominant = pols[0] if pols and pols[0][2] is not None else None
+
+    rows = []
+    for key, val, sub in pols:
+        val_str = f"{round(val, 1)} µg/m³" if val is not None else "—"
+        sub_color = AQI_COLORS[aqi_idx(sub)] if sub is not None else "var(--muted)"
+        bar = min(sub / 150 * 100, 100) if sub is not None else 0
+        dom_cls = " aqi-dom" if dominant and key == dominant[0] else ""
+        rows.append(
+            f'<div class="aqi-row{dom_cls}"><span class="pol-name">{_h(tt(tr, "aqi.pol." + key))}</span>'
+            f'<span class="pol-val">{val_str}</span>'
+            f'<span class="pol-sub" style="color:{sub_color}">{sub if sub is not None else "—"}</span>'
+            f'<span class="pol-bar"><span class="pol-bar-fill" style="width:{bar:.0f}%;background:{sub_color}"></span></span></div>'
+        )
+
+    pm25 = cur.get("pm2_5")
+    who = ""
+    if pm25 is not None:
+        if pm25 < 5:
+            who = f'<div class="aqi-who-badge aqi-who-ok">{_icon("check_circle")} {_h(tt(tr, "aqi.who.withinGuideline"))}</div>'
+        elif pm25 >= 15:
+            x = round(pm25 / 15 * 10) / 10
+            who = f'<div class="aqi-who-badge">{_icon("alert_triangle")} {_h(tt(tr, "aqi.who.above24h", x=x))}</div>'
+        else:
+            who = f'<div class="aqi-who-badge aqi-who-caution">{_icon("info")} {_h(tt(tr, "aqi.who.aboveAnnual"))}</div>'
+
+    health = ""
+    gkey = f"aqi.health.{idx}.general"
+    if tt(tr, gkey) != gkey:
+        health = f'<div class="aqi-health-context aqi-health-tier-{idx}"><div class="aqi-health-general">{_h(tt(tr, gkey))}</div>'
+        vkey = f"aqi.health.{idx}.vulnerable"
+        if tt(tr, vkey) != vkey:
+            health += f'<div class="aqi-health-vulnerable">{_icon("info")}<span>{_h(tt(tr, vkey))}</span></div>'
+            acts = [tt(tr, f"aqi.health.{idx}.action{n}") for n in (1, 2, 3)]
+            acts = [a for n, a in zip((1, 2, 3), acts) if a != f"aqi.health.{idx}.action{n}"]
+            if acts:
+                health += '<ul class="aqi-health-actions">' + "".join(f"<li>{_h(a)}</li>" for a in acts) + "</ul>"
+        health += "</div>"
+
+    dust = ""
+    if dominant and dominant[0] == "pm10":
+        dust = f'<div class="aqi-dust-note">{_icon("air")}<span>{_h(tt(tr, "aqi.dustNote"))}</span></div>'
+
+    dom_html = ""
+    if dominant:
+        dom_html = (f'<div class="aqi-dominant-label">{_h(tt(tr, "aqi.dominant"))}: '
+                    f'<strong>{_h(tt(tr, "aqi.pol." + dominant[0]))}</strong></div>')
+
+    return (
+        f'<div class="aqi-summary"><div class="aqi-circle" style="background:{color}">'
+        f'<div class="aqi-num">{aqi}</div><div class="aqi-lbl">{_h(tt(tr, "aqi.usAqi"))}</div></div>'
+        f'<div class="aqi-details"><div class="aqi-status" style="color:{color}">{_h(tt(tr, f"aqi.{idx}.label"))}</div>'
+        f'<div class="aqi-desc" style="color:{color}">{_h(tt(tr, f"aqi.{idx}.desc"))}</div>'
+        f'{dom_html}{who}</div></div>'
+        f'<div class="aqi-breakdown">{"".join(rows)}</div>'
+        f'{health}{dust}'
+        f'<div class="aqi-disclaimer">{_h(tt(tr, "aqi.disclaimer"))} '
+        f'{_h(tt(tr, "aqi.snapshot", time=snapshot_time_str()))}</div>'
+    )
+
+
+def wx_icon_name(code):
+    """Static port of wxIcon() in app.js."""
+    if code >= 95: return "thunderstorm"
+    if code >= 80: return "rainy_heavy"
+    if code >= 71: return "weather_snowy"
+    if code >= 61: return "rainy"
+    if code >= 51: return "rainy_light"
+    if code >= 45: return "foggy"
+    if code == 3: return "cloud"
+    if code in (1, 2): return "partly_cloudy_day"
+    return "wb_sunny"
+
+
+def uv_color(val):
+    if val is None: return "var(--muted)"
+    if val >= 11: return "#7b2ff7"
+    if val >= 8: return "#d32f2f"
+    if val >= 6: return "#e65100"
+    if val >= 3: return "#f9a825"
+    return "#388e3c"
+
+
+def render_wx_block(cur, tr, city_idx):
+    """Static port of the weather hero in renderDashboard()."""
+    code = cur.get("weather_code") or 0
+    hum = cur.get("relative_humidity_2m") or 0
+    hum_desc = tt(tr, "wx.dry") if hum < 35 else tt(tr, "wx.humid") if hum > 70 else tt(tr, "wx.comfortable")
+    uv = cur.get("uv_index")
+    uv_str = f"{uv:.1f}" if uv is not None else "—"
+    precip = cur.get("precip_today")
+    precip_str = f"{precip:.1f}" if precip is not None else "0.0"
+    wx_key = f"wx.{code}"
+    wx_desc = tt(tr, wx_key)
+    if wx_desc == wx_key:  # untranslated WMO code: same "—" as wxDescription() in app.js
+        wx_desc = "—"
+
+    def stat(icon, val, label, style=""):
+        return (f'<div class="dash-wx-stat"><div class="dash-wx-stat-icon">{_icon(icon)}</div>'
+                f'<div class="dash-wx-stat-val"{style}>{val}</div>'
+                f'<div class="dash-wx-stat-label">{_h(tt(tr, label))}</div></div>')
+
+    return (
+        f'<div class="dash-wx" id="dash-wx" {snapshot_attrs(city_idx, cur)}>\n'
+        f'    <div class="dash-wx-hero">\n'
+        f'      <div class="dash-wx-icon" id="dash-wx-icon">{_icon(wx_icon_name(code))}</div>\n'
+        f'      <div class="dash-wx-temp" id="dash-wx-temp">{round(cur["temperature_2m"])}°<span class="unit">C</span></div>\n'
+        f'      <div class="dash-wx-condition">\n'
+        f'        <div class="dash-wx-now" id="dash-wx-now">{_h(wx_desc)}</div>\n'
+        f'        <div class="dash-wx-desc" id="dash-wx-desc">{_h(hum_desc)}</div>\n'
+        f'      </div>\n'
+        f'    </div>\n'
+        f'    <div class="dash-wx-stats" id="dash-wx-stats">'
+        + stat("humidity_percentage", f"{round(hum)}%", "wx.label.humidity")
+        + stat("air", f"{round(cur.get('wind_speed_10m') or 0)} km/h", "wx.label.wind")
+        + stat("wb_sunny", uv_str, "wx.label.uv", f' style="color:{uv_color(uv)}"')
+        + stat("rainy", f"{precip_str} mm", "wx.label.rainToday")
+        + '</div>\n  </div>'
+    )
+
+
+AQI_CARD_RE = re.compile(r'<div class="aqi-card" id="aqi-card"[^>]*>.*?(?=\n\s*<!-- Nearby Regions -->)', re.DOTALL)
+WX_BLOCK_RE = re.compile(r'<div class="dash-wx" id="dash-wx"[^>]*>.*?(?=\n\s*<!-- Allergen Profile -->)', re.DOTALL)
+_TEMPLATE_BLOCKS = {}
+
+
+def bake_live_data(html, city_idx, tr):
+    """Write the snapshot for one city into the dashboard's AQI card and weather hero.
+    Without data for this city, restore the template's skeleton markup so a city page
+    never inherits another city's numbers from the base page it was built from."""
+    if not _TEMPLATE_BLOCKS:
+        tpl = read_template()
+        _TEMPLATE_BLOCKS["aq"] = AQI_CARD_RE.search(tpl).group(0)
+        _TEMPLATE_BLOCKS["wx"] = WX_BLOCK_RE.search(tpl).group(0)
+
+    cur = SNAPSHOT["aq"].get(city_idx)
+    if cur:
+        card = (f'<div class="aqi-card" id="aqi-card" {snapshot_attrs(city_idx, cur)}>'
+                f'{render_aqi_card_inner(cur, tr)}</div>\n')
+    else:
+        card = _TEMPLATE_BLOCKS["aq"]
+    html = AQI_CARD_RE.sub(lambda m: card, html, count=1)
+
+    wx = SNAPSHOT["wx"].get(city_idx)
+    block = render_wx_block(wx, tr, city_idx) + "\n" if wx else _TEMPLATE_BLOCKS["wx"]
+    html = WX_BLOCK_RE.sub(lambda m: block, html, count=1)
+    return html
+
+
+def aq_now_sentence(city_idx, lang, tr):
+    """Plain-text reading for a city, e.g. 'Air quality in Dushanbe now: US AQI 87 (Moderate). PM2.5 ...'"""
+    cur = SNAPSHOT["aq"].get(city_idx)
+    if not cur:
+        return ""
+    aqi = cur["us_aqi"]
+    parts = [tt(tr, "seo.aqNow", city=get_city_name(tr, city_idx), aqi=aqi,
+                label=tt(tr, f"aqi.{aqi_idx(aqi)}.label"))]
+    if cur.get("pm2_5") is not None:
+        parts.append(f"PM2.5: {round(cur['pm2_5'], 1)} µg/m³.")
+    if cur.get("pm10") is not None:
+        parts.append(f"PM10: {round(cur['pm10'], 1)} µg/m³.")
+    dom = aq_pollutants(cur)[0]
+    if dom[2] is not None:
+        parts.append(f'{tt(tr, "aqi.dominant")}: {tt(tr, "aqi.pol." + dom[0])}.')
+    parts.append(f"Open-Meteo / EU Copernicus CAMS, {snapshot_time_str()}.")
+    return " ".join(parts)
+
+
 def build_lang(lang):
     tr = load_translations(lang)
     html = read_template()
@@ -693,8 +1071,13 @@ def build_lang(lang):
     html = replace_h1_city_name(html, tr, 4)
     html = translate_options(html, tr, lang)
     html = replace_nav_hrefs(html, lang)
-    html = inject_seo_content(html, lang, tr)
-    html = inject_seo_css(html)
+    html = fill_slot(html, "aq-cities", build_aq_cities_section(lang, tr, current_idx=4))
+    html = fill_slot(html, "faq", build_faq_section(lang))
+    html = bake_live_data(html, 4, tr)  # home dashboard defaults to Dushanbe
+    html = inline_icons(html)
+    # Language pill: mark this page's language active before JS runs
+    html = html.replace('<button class="lang-btn active" data-lang=', '<button class="lang-btn" data-lang=')
+    html = html.replace(f'<button class="lang-btn" data-lang="{lang}">', f'<button class="lang-btn active" data-lang="{lang}">')
     return html
 
 
@@ -744,29 +1127,6 @@ CITY_SEO_HEADING = {
     "tj": "Хатари гардолуд ва сифати ҳаво: {city}",
 }
 
-CITY_SEO_INTRO = {
-    "en": "{city} is located in {region} at {elev}m elevation. Bloom timing shifts by approximately {shift_days} days compared to Dushanbe (800m baseline) due to elevation differences (Hopkins' Bioclimatic Law: ~2 days per 100m).",
-    "ru": "{city} расположен в регионе {region} на высоте {elev} м. Сроки цветения сдвигаются примерно на {shift_days} дней по сравнению с Душанбе (базовые 800 м) из-за разницы высот (закон Хопкинса: ~2 дня на 100 м).",
-    "tj": "{city} дар {region} дар баландии {elev} м ҷойгир аст. Вақти гулкунӣ тақрибан {shift_days} рӯз нисбат ба Душанбе (800 м) фарқ мекунад аз сабаби фарқи баландӣ (Қонуни Хопкинс: ~2 рӯз дар 100 м).",
-}
-
-CITY_SEO_INTRO_BASELINE = {
-    "en": "{city} is located in {region} at {elev}m elevation. It serves as the bloom timing baseline for all cities in Tajikistan (Hopkins' Bioclimatic Law: ~2 days shift per 100m elevation difference).",
-    "ru": "{city} расположен в регионе {region} на высоте {elev} м. Является базовой точкой для расчёта сроков цветения по всему Таджикистану (закон Хопкинса: ~2 дня сдвига на 100 м разницы высот).",
-    "tj": "{city} дар {region} дар баландии {elev} м ҷойгир аст. Ҳамчун нуқтаи асосӣ барои ҳисоб кардани вақти гулкунӣ дар тамоми Тоҷикистон хизмат мекунад (Қонуни Хопкинс: ~2 рӯз тағйирот дар ҳар 100 м фарқи баландӣ).",
-}
-
-CITY_SEO_DOMINANT = {
-    "en": "Dominant allergen categories",
-    "ru": "Основные категории аллергенов",
-    "tj": "Категорияҳои асосии аллергенҳо",
-}
-
-CITY_SEO_CTA = {
-    "en": "View real-time pollen and air quality data for {city} on the dashboard above.",
-    "ru": "Смотрите данные о пыльце и качестве воздуха для {city} на панели выше.",
-    "tj": "Маълумоти гардолуд ва сифати ҳаворо барои {city} дар панели боло бинед.",
-}
 
 
 def get_city_name(tr, city_idx):
@@ -779,115 +1139,6 @@ def compute_bloom_shift(elev):
     """Hopkins' Bioclimatic Law: ~2 days per 100m from Dushanbe (800m)."""
     return round(abs(elev - 800) / 100 * 2)
 
-
-def get_dominant_allergens(region, lang):
-    """Return sorted list of (category_label, multiplier) for a region."""
-    mults = REGION_MULTIPLIERS[region]
-    cats = sorted(mults.items(), key=lambda x: -x[1])
-    return [(CAT_LABELS[cat][lang], round(mult, 1)) for cat, mult in cats]
-
-
-def build_city_seo_html(city_idx, lang, tr):
-    """Build city-specific SEO content section."""
-    city = CITIES_DATA[city_idx]
-    region = city["region"]
-    elev = city["elev"]
-    city_name = get_city_name(tr, city_idx)
-    region_name = tr.get(f"region.{region}.full", region)
-    shift = compute_bloom_shift(elev)
-
-    heading = _h(CITY_SEO_HEADING[lang].format(city=city_name))
-    if shift == 0:
-        intro = _h(CITY_SEO_INTRO_BASELINE[lang].format(
-            city=city_name, region=region_name, elev=elev,
-        ))
-    else:
-        intro = _h(CITY_SEO_INTRO[lang].format(
-            city=city_name, region=region_name, elev=elev, shift_days=shift,
-        ))
-    dominant_label = _h(CITY_SEO_DOMINANT[lang])
-    cta = _h(CITY_SEO_CTA[lang].format(city=city_name))
-
-    dom_items = []
-    for label, mult in get_dominant_allergens(region, lang):
-        dom_items.append(f"    <li>{_h(label)} — {mult}×</li>")
-
-    months = [_h(tr.get(f"month.{i}", "")) for i in range(12)]
-    labels = INTENSITY_LABELS[lang]
-    mults = REGION_MULTIPLIERS[region]
-    cat_mult_map = {"tree": mults["tree"], "grass": mults["grass"], "weed": mults["weed"]}
-
-    table_rows = []
-    for sp in SEASONAL_DATA:
-        name = _h(tr.get(sp["key"], sp["key"]))
-        cat = CAT_LABELS[sp["cat"]][lang]
-        mult = cat_mult_map[sp["cat"]]
-        table_rows.append("    <tr>")
-        table_rows.append(f'      <td><strong>{name}</strong> <small>({_h(cat)} {mult}×)</small></td>')
-        for val in sp["months"]:
-            adjusted = min(4, round(val * mult))
-            label = labels[adjusted]
-            cls = ["seo-none", "seo-low", "seo-mod", "seo-high", "seo-vhigh"][adjusted]
-            table_rows.append(f'      <td class="{cls}" title="{_h(label)}">{_h(label)}</td>')
-        table_rows.append("    </tr>")
-
-    allergens_title = _h(SEO_TITLES["allergens"][lang])
-
-    return f"""
-<!-- Pre-rendered city SEO content — removed by app.js on load -->
-<section id="seo-content" class="container">
-<h2 class="section-title">{heading}</h2>
-<p>{intro}</p>
-
-<h3>{dominant_label}</h3>
-<ul>
-{chr(10).join(dom_items)}
-</ul>
-
-<h3>{allergens_title}</h3>
-<table class="seo-allergen-table">
-    <thead><tr>
-      <th></th>
-{"".join(f"      <th>{m}</th>{chr(10)}" for m in months)}    </tr></thead>
-    <tbody>
-{chr(10).join(table_rows)}
-    </tbody>
-</table>
-
-<p>{cta}</p>
-
-{build_nearby_cities_html(city_idx, lang, tr)}
-</section>
-"""
-
-
-NEARBY_CITIES_HEADING = {
-    "en": "Other cities in {region}",
-    "ru": "Другие города в регионе {region}",
-    "tj": "Шаҳрҳои дигар дар {region}",
-}
-
-
-def build_nearby_cities_html(city_idx, lang, tr):
-    """Build internal links to other cities in the same region."""
-    city = CITIES_DATA[city_idx]
-    same_region = [c for c in CITIES_DATA if c["region"] == city["region"] and c["idx"] != city_idx]
-    if not same_region:
-        return ""
-    same_region.sort(key=lambda c: abs(c["elev"] - city["elev"]))
-    nearby = same_region[:6]
-
-    region_name = tr.get(f"region.{city['region']}.full", city["region"])
-    heading = _h(NEARBY_CITIES_HEADING[lang].format(region=region_name))
-    prefix = "" if lang == "tj" else f"/{lang}"
-
-    links = []
-    for c in nearby:
-        name = get_city_name(tr, c["idx"])
-        slug = CITY_SLUGS[c["idx"]]
-        links.append(f'  <li><a href="{prefix}/city/{slug}">{_h(name)}</a> ({c["elev"]}m)</li>')
-
-    return f'<h3>{heading}</h3>\n<ul>\n{chr(10).join(links)}\n</ul>'
 
 
 def select_city_in_dropdown(html, city_idx):
@@ -1018,14 +1269,11 @@ def build_city_page(lang, city_idx, base_html, tr):
 
     html = select_city_in_dropdown(html, city_idx)
     html = replace_h1_city_name(html, tr, city_idx)
+    html = bake_live_data(html, city_idx, tr)
 
-    city_seo = build_city_seo_html(city_idx, lang, tr)
-    html = re.sub(
-        r'<!-- Pre-rendered SEO content.*?</section>\s*',
-        city_seo,
-        html,
-        flags=re.DOTALL,
-    )
+    html = fill_slot(html, "city-about", build_city_about_section(city_idx, lang, tr))
+    html = fill_slot(html, "aq-cities", build_aq_cities_section(lang, tr, current_idx=city_idx))
+    html = inline_icons(html)
 
     # Inject city-specific JSON-LD before closing </head>
     city_ld = build_city_jsonld(city_idx, lang, tr)
@@ -1149,6 +1397,8 @@ def main():
     print("build_html.py — Static HTML pre-generation")
     print(f"Output directory: {DIST_DIR}\n")
 
+    fetch_snapshot(read_city_coords(read_template()))
+
     # Home pages (3 languages)
     base_pages = {}
     for lang in ["tj", "en", "ru"]:
@@ -1159,6 +1409,7 @@ def main():
         base_pages[lang] = html
 
     # City pages (30 cities × 3 languages)
+    # (live snapshot is fetched in main() before the home pages are built)
     city_count = 0
     for lang in ["tj", "en", "ru"]:
         tr = load_translations(lang)

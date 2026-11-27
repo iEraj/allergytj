@@ -1,8 +1,10 @@
-var CACHE_VERSION = 'allergytj-v20';
+var CACHE_VERSION = 'allergytj-v22';
 
 var PRECACHE_URLS = [
   '/',
   '/index.html',
+  '/en/',
+  '/ru/',
   '/app.js',
   '/lang/en.json',
   '/lang/ru.json',
@@ -82,7 +84,14 @@ self.addEventListener('fetch', function(event) {
         }
         return response;
       }).catch(function() {
-        return caches.match('/index.html').then(function(cached) {
+        // Offline: the cached page for this exact URL (right language and city),
+        // then that language's home page, then the Tajik default
+        var langHome = (url.pathname.match(/^\/(en|ru)(\/|$)/) || [])[1];
+        return caches.match(event.request).then(function(hit) {
+          return hit || (langHome ? caches.match('/' + langHome + '/') : null);
+        }).then(function(hit) {
+          return hit || caches.match('/index.html');
+        }).then(function(cached) {
           return cached || new Response('<!DOCTYPE html><html><body><h1>Offline</h1><p>Please connect to the internet.</p></body></html>',
             { headers: { 'Content-Type': 'text/html' } });
         });
