@@ -24,7 +24,7 @@
     { "source": "/ru/((?!city/).*)", "destination": "/ru/index.html" },
     { "source": "/tj/((?!city/).*)", "destination": "/index.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/((?!city/).*)", "destination": "/index.html" }
+    { "source": "/((?!(?:en/|ru/|tj/)?city/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {
