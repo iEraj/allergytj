@@ -167,11 +167,6 @@ function switchTab(tabName, evt, skipPush) {
   window.scrollTo({ top: 0 });
   var newPath = buildTabPath(LANG, tabName);
   if (!skipPush && location.pathname !== newPath) history.pushState(null, '', newPath);
-  var bcld = document.getElementById("breadcrumbld");
-  if (bcld) {
-    var langPrefix = LANG === 'tj' ? '' : '/' + LANG;
-    try { var bc = JSON.parse(bcld.textContent); bc.itemListElement[1].name = t("nav." + tabName); bc.itemListElement[1].item = SITE_BASE + langPrefix + '/' + tabName; bc.itemListElement[0].item = SITE_BASE + (langPrefix || '/'); bcld.textContent = JSON.stringify(bc); } catch(e) {}
-  }
   if (_regionUpdatedInterval) { clearInterval(_regionUpdatedInterval); _regionUpdatedInterval = null; }
   if (tabName === 'regions') {
     renderRegionsTab();

@@ -20,11 +20,11 @@
     { "source": "/", "has": [{ "type": "header", "key": "user-agent", "value": "(?i).*(TelegramBot|facebookexternalhit|Twitterbot|LinkedInBot|WhatsApp|Slackbot|Discordbot|vkShare|Pinterestbot).*" }], "destination": "/api/og?lang=tj" },
     { "source": "/en/privacy", "destination": "/privacy-en.html" },
     { "source": "/ru/privacy", "destination": "/privacy-ru.html" },
-    { "source": "/en/:path*", "destination": "/en/index.html" },
-    { "source": "/ru/:path*", "destination": "/ru/index.html" },
-    { "source": "/tj/:path*", "destination": "/index.html" },
+    { "source": "/en/((?!city/).*)", "destination": "/en/index.html" },
+    { "source": "/ru/((?!city/).*)", "destination": "/ru/index.html" },
+    { "source": "/tj/((?!city/).*)", "destination": "/index.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!city/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

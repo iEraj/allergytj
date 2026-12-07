@@ -7,26 +7,19 @@ Run manually after deploy: python indexnow_submit.py
 import json
 import urllib.request
 
-SITE_BASE = "https://allergy.tj"
+# Single source of truth: same base URL and city list the sitemap is built from.
+from build_html import CITY_SLUGS, SITE_BASE
+
 KEY = "0ccf34b16984487ba5a20b7d31f84d7a"
 
 LANGS = ["", "/en", "/ru"]
-TABS = ["", "/forecast", "/regions", "/insights"]
-CITY_SLUGS = [
-    "ayni", "bokhtar", "buston", "danghara", "dushanbe", "farkhor",
-    "ghafurov", "guliston", "hamadoni", "hisor", "isfara", "ishkashim",
-    "istaravshan", "khorog", "khujand", "konibodom", "kulob", "murghab",
-    "norak", "obigarm", "panjakent", "rasht", "roghun", "shahritus",
-    "spitamen", "tursunzoda", "vahdat", "vakhsh", "vose", "yovon",
-]
 
 
 def build_urls():
     urls = []
     for lang in LANGS:
-        for tab in TABS:
-            path = f"{lang}{tab}" or "/"
-            urls.append(f"{SITE_BASE}{path}")
+        # Home page only: tab paths (/forecast etc.) canonicalize to it.
+        urls.append(f"{SITE_BASE}{lang}/")
         for slug in CITY_SLUGS:
             prefix = lang if lang else ""
             urls.append(f"{SITE_BASE}{prefix}/city/{slug}")

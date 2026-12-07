@@ -204,12 +204,6 @@ FAQ_DATA = [
     },
 ]
 
-BREADCRUMB_LABELS = {
-    "en": {"home": "AllergyTJ", "dashboard": "Dashboard", "forecast": "Forecast", "regions": "Regions", "insights": "Insights"},
-    "ru": {"home": "AllergyTJ", "dashboard": "Панель", "forecast": "Прогноз", "regions": "Регионы", "insights": "Полезное"},
-    "tj": {"home": "AllergyTJ", "dashboard": "Асосӣ", "forecast": "Пешгӯӣ", "regions": "Минтақаҳо", "insights": "Маълумот"},
-}
-
 
 def load_translations(lang):
     path = os.path.join(SCRIPT_DIR, "lang", f"{lang}.json")
@@ -240,21 +234,6 @@ def build_faq_jsonld(lang):
         })
     return json.dumps(
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": entities},
-        ensure_ascii=False,
-        indent=2,
-    )
-
-
-def build_breadcrumb_jsonld(lang):
-    cfg = LANG_CONFIG[lang]
-    labels = BREADCRUMB_LABELS[lang]
-    prefix = "" if lang == "tj" else f"/{lang}"
-    items = [
-        {"@type": "ListItem", "position": 1, "name": labels["home"], "item": f"{SITE_BASE}{cfg['url_prefix']}"},
-        {"@type": "ListItem", "position": 2, "name": labels["dashboard"], "item": f"{SITE_BASE}{prefix}/"},
-    ]
-    return json.dumps(
-        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items},
         ensure_ascii=False,
         indent=2,
     )
@@ -337,15 +316,6 @@ def replace_jsonld_faq(html, lang):
     return pattern.sub(lambda m: m.group(1) + "\n" + faq_json + "\n" + m.group(2), html)
 
 
-def replace_jsonld_breadcrumb(html, lang):
-    bc_json = build_breadcrumb_jsonld(lang)
-    pattern = re.compile(
-        r'(<script\s+type="application/ld\+json"\s+id="breadcrumbld">).*?(</script>)',
-        re.DOTALL,
-    )
-    return pattern.sub(lambda m: m.group(1) + "\n" + bc_json + "\n" + m.group(2), html)
-
-
 def transform_head(html, lang, tr):
     cfg = LANG_CONFIG[lang]
     desc = t(tr, "meta.desc")
@@ -376,7 +346,6 @@ def transform_head(html, lang, tr):
 
     # JSON-LD
     html = replace_jsonld_faq(html, lang)
-    html = replace_jsonld_breadcrumb(html, lang)
 
     return html
 
@@ -1182,14 +1151,20 @@ def build_city_jsonld(city_idx, lang, tr):
                 "elevation": city["elev"],
             },
         },
-        "mainEntity": {
-            "@type": "Dataset",
-            "name": f"Pollen Risk & Air Quality Data — {city_name}",
-            "description": f"Seasonal pollen calendar and real-time air quality tracking for {city_name}, Tajikistan",
-            "spatialCoverage": {"@type": "Place", "name": f"{city_name}, Tajikistan"},
-        },
     }
-    return f'<script type="application/ld+json">\n{json.dumps(ld, ensure_ascii=False, indent=2)}\n</script>'
+    # The only real hierarchy on the site: language home -> city page.
+    breadcrumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "AllergyTJ", "item": f"{SITE_BASE}{prefix}/"},
+            {"@type": "ListItem", "position": 2, "name": city_name, "item": url},
+        ],
+    }
+    return "\n".join(
+        f'<script type="application/ld+json">\n{json.dumps(block, ensure_ascii=False, indent=2)}\n</script>'
+        for block in (ld, breadcrumb)
+    )
 
 
 def city_page_url(lang, slug):
@@ -1296,7 +1271,11 @@ def write_city_page(lang, city_idx, html):
 # ── Sitemap generation ──
 
 def build_sitemap():
-    """Generate sitemap.xml with home pages, tab pages, and city pages."""
+    """Generate sitemap.xml with home pages and city pages.
+
+    Tab paths (/forecast etc.) are client-side views of the home page and
+    canonicalize to it, so they are deliberately not listed.
+    """
     today = datetime.date.today().isoformat()
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -1329,13 +1308,6 @@ def build_sitemap():
         lines.extend(_url_entry(en, tj, en, ru, prio))
         lines.extend(_url_entry(ru, tj, en, ru, prio))
 
-    # Tab pages
-    for tab, prio, freq in [("forecast", "0.8", "daily"), ("regions", "0.8", "daily"), ("insights", "0.7", "weekly")]:
-        tj_p, en_p, ru_p = f"/{tab}", f"/en/{tab}", f"/ru/{tab}"
-        lines.extend(_url_entry(tj_p, tj_p, en_p, ru_p, prio, freq))
-        lines.extend(_url_entry(en_p, tj_p, en_p, ru_p, prio, freq))
-        lines.extend(_url_entry(ru_p, tj_p, en_p, ru_p, prio, freq))
-
     # City pages
     for slug in CITY_SLUGS:
         tj_p = f"/city/{slug}"
@@ -1366,6 +1338,7 @@ COPY_FILES = [
     "privacy.html",
     "privacy-en.html",
     "privacy-ru.html",
+    "404.html",
 ]
 
 COPY_DIRS = [
@@ -1424,7 +1397,7 @@ def main():
     sitemap_path = os.path.join(DIST_DIR, "sitemap.xml")
     with open(sitemap_path, "w", encoding="utf-8") as f:
         f.write(sitemap)
-    print(f"  Generated sitemap.xml ({len(CITY_SLUGS) * 3 + 12} URLs)")
+    print(f"  Generated sitemap.xml ({len(CITY_SLUGS) * 3 + 3} URLs)")
 
     n = copy_static_assets()
     print(f"  Copied {n} static assets to dist/")

@@ -38,7 +38,7 @@ To my knowledge, Tajikistan does not yet have a public pollen monitoring network
 - **Auto-refresh** - weather data refreshes every 15 minutes and on returning to a stale tab; "Updated X min ago" timestamp on Dashboard
 - **3-tier weather fallback** - automatically switches to backup weather source (wttr.in) or seasonal-only mode if the primary API is down
 - **Dark mode** - toggle with OS preference detection, persisted across sessions
-- **SEO-ready** - Open Graph image, JSON-LD (WebApplication + FAQPage + BreadcrumbList), canonical URLs with language prefixes, geo meta tags, dynamic page title per city, translation preload hints, robots.txt, sitemap.xml with language alternates, hreflang tags, brand-matched SVG favicon
+- **SEO-ready** - Open Graph image, JSON-LD (WebApplication + FAQPage; WebPage + Place + BreadcrumbList on city pages), canonical URLs with language prefixes, geo meta tags, dynamic page title per city, translation preload hints, robots.txt, sitemap.xml with language alternates, hreflang tags, brand-matched SVG favicon
 - **Secure** - A+ Mozilla HTTP Observatory; strict CSP with SHA-256 script hashes, HSTS preload, zero inline event handlers
 - **Accessible** - WCAG AA color contrast, semantic HTML landmarks, ARIA labels
 - **Personal allergen profiles** - species-level selector (9 allergens), personalized risk score, annotated triggers, profile-aware notifications
@@ -92,10 +92,10 @@ AllergyTJ/
 │   └── telegram-post.js # Vercel serverless function (daily Telegram channel post via cron)
 ├── api_proxy.py        # Local dev server (Flask, serves index.html)
 ├── build_icons.py      # Dev tool: rasterizes SVG icons to all PWA PNGs via cairosvg
-├── indexnow_submit.py  # Dev tool: batch-submits all 102 URLs to IndexNow (Bing, Yandex)
+├── indexnow_submit.py  # Dev tool: batch-submits the 93 sitemap URLs to IndexNow (Bing, Yandex)
 ├── vercel.json         # Vercel deployment config + security headers + language routing
 ├── robots.txt          # Search engine crawl directives (incl. AI crawler allow rules)
-├── sitemap.xml         # Generated sitemap (102 URLs with hreflang alternates)
+├── 404.html            # Trilingual not-found page (served by Vercel with status 404)
 ├── og-image.png        # Tajik OG image (1200×630)
 ├── og-image-en.png     # English OG image
 ├── og-image-ru.png     # Russian OG image
